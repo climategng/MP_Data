@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>कार्य डैशबोर्ड | Form Dashboard</title>
+    <!-- Google Fonts & FontAwesome for Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root[data-theme="light"] {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-base: #f3f4f6;
+            --bg-card: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --play-bg: #fee2e2;
+            --play-color: #dc2626;
+            --play-hover: #b91c1c;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --header-bg: #ffffff;
+        }
+
+        :root[data-theme="dark"] {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg-base: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --play-bg: #451a1a;
+            --play-color: #f87171;
+            --play-hover: #ef4444;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --header-bg: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+            transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: var(--header-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+            padding: 12px 16px;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .header-container {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-icon {
+            font-size: 24px;
+            color: var(--primary);
+            background: rgba(79, 70, 229, 0.1);
+            padding: 8px;
+            border-radius: 12px;
+        }
+
+        .brand h1 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .brand p {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* Controls: Search, Lang, Theme */
+        .controls-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .controls-wrapper {
+                flex-direction: row;
+                width: auto;
+                align-items: center;
+            }
+        }
+
+        .search-box {
+            position: relative;
+            flex-grow: 1;
+            max-width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .search-box {
+                width: 320px;
+            }
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 16px 10px 40px;
+            border-radius: 25px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .right-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .lang-switch {
+            display: flex;
+            background: var(--bg-base);
+            padding: 4px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            padding: 6px 14px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: var(--shadow);
+        }
+
+        .theme-btn {
+            background: var(--bg-base);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 16px;
+        }
+
+        .dashboard-info {
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), #818cf8);
+            color: #ffffff;
+            padding: 18px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .dashboard-info i {
+            font-size: 32px;
+            opacity: 0.9;
+        }
+
+        .dashboard-info h2 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .dashboard-info p {
+            font-size: 12px;
+            opacity: 0.85;
+            margin-top: 2px;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .card-icon-wrapper {
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary);
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .card-title-area {
+            flex-grow: 1;
+        }
+
+        .card-tag {
+            font-size: 10px;
+            background: rgba(79, 70, 229, 0.08);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 10px;
+            display: inline-block;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .card-title-hi {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+
+        .card-title-en {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 3px;
+        }
+
+        /* Buttons Action Area */
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-open-form {
+            flex-grow: 1;
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
+            transition: background-color 0.2s;
+        }
+
+        .btn-open-form:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-play-video {
+            background-color: var(--play-bg);
+            color: var(--play-color);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .btn-play-video:hover {
+            background-color: var(--play-color);
+            color: #ffffff;
+        }
+
+        /* Empty state for search */
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            grid-column: 1 / -1;
+        }
+
+        .no-results i {
+            font-size: 48px;
+            margin-bottom: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Mobile specific floating status or indicator */
+        @media (max-width: 639px) {
+            .card {
+                padding: 14px;
+            }
+            .card-title-hi {
+                font-size: 15px;
+            }
+            .btn-open-form {
+                padding: 11px;
+                font-size: 13px;
+            }
+        }
+
+        /* Language visibility classes */
+        [lang-toggle="en"] .hi-text { display: none; }
+        [lang-toggle="hi"] .en-text { display: none; }
+        [lang-toggle="both"] .hi-text { display: block; }
+        [lang-toggle="both"] .en-text { display: block; }
+
+        /* Refined boxed dashboard layout */
+        main { margin-top: 30px; }
+        .cards-grid { gap: 22px; }
+        .card {
+            min-height: 190px;
+            padding: 21px;
+            border: 1px solid rgba(99, 102, 241, .16);
+            border-radius: 20px;
+            background: linear-gradient(145deg, var(--bg-card), rgba(99, 102, 241, .035));
+            box-shadow: 0 8px 24px rgba(31, 41, 55, .055);
+        }
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4f46e5, #06b6d4);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(79, 70, 229, .42);
+            box-shadow: 0 16px 32px rgba(31, 41, 55, .11);
+        }
+        .card-icon-wrapper {
+            width: 54px; height: 54px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(79,70,229,.15), rgba(6,182,212,.12));
+        }
+        .card-tag {
+            letter-spacing: .4px;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .card-title-hi { font-size: 17px; }
+        .btn-open-form {
+            border-radius: 12px;
+            background: linear-gradient(110deg, #4f46e5, #6366f1);
+            box-shadow: 0 5px 12px rgba(79,70,229,.2);
+        }
+        .btn-open-form:hover { filter: brightness(.96); }
+        @media (min-width: 1024px) {
+            .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 639px) {
+            main { margin-top: 18px; }
+            .cards-grid { gap: 15px; }
+            .card { min-height: 165px; padding: 17px; }
+        }
+
+    </style>
+</head>
+<body data-lang="both">
+
+    <header>
+        <div class="header-container">
+            <div class="brand">
+                <i class="fa-solid fa-clipboard-list brand-icon"></i>
+                <div>
+                    <h1 class="hi-text">कार्य और फॉर्म डैशबोर्ड</h1>
+                    <h1 class="en-text">Work & Forms Dashboard</h1>
+                    <p class="hi-text">सभी गूगल फॉर्म्स एक ही जगह पर</p>
+                    <p class="en-text">All Google Forms in One Place</p>
+                </div>
+            </div>
+
+            <div class="controls-wrapper">
+                <!-- Search bar -->
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="खोजें / Search forms..." onkeyup="filterForms()">
+                </div>
+
+                <div class="right-actions">
+                    <!-- Language switcher -->
+                    <div class="lang-switch">
+                        <button class="lang-btn active" onclick="setLanguage('both')">दोनों / All</button>
+                        <button class="lang-btn" onclick="setLanguage('hi')">हिन्दी</button>
+                        <button class="lang-btn" onclick="setLanguage('en')">English</button>
+                    </div>
+
+                    <!-- Theme toggle -->
+                    <button class="theme-btn" onclick="toggleTheme()" title="Toggle Theme">
+                        <i class="fa-solid fa-moon" id="themeIcon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Cards Grid -->
+        <div class="cards-grid" id="formsGrid">
+
+            <!-- Card 1 -->
+            <div class="card" data-title-hi="मटेरियल के विजिट की जानकारी" data-title-en="Material Visit Information">
+                <div class="card-top">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+                    </div>
+                    <div class="card-title-area">
+                        <span class="card-tag">Form 01</span>
+                        <div class="card-title-hi hi-text">मटेरियल के विजिट की जानकारी</div>
+                        <div class="card-title-en en-text">Material Visit Information</div>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSekH9Qi70Jh9N1aGIkKppVRgyTndk4zgRosBeB401vP99OXNA/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn-open-form">
+                        <i class="fa-solid fa-file-signature"></i>
+                        <span class="hi-text">फॉर्म खोलें</span>
+                        <span class="en-text">Open Form</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card" data-title-hi="बायोचार सामग्री का विवरण" data-title-en="Biochar Material Details">
+                <div class="card-top">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div class="card-title-area">
+                        <span class="card-tag">Form 02</span>
+                        <div class="card-title-hi hi-text">बायोचार सामग्री का विवरण</div>
+                        <div class="card-title-en en-text">Biochar Material Details</div>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScmvnw4kjy1YIUpcef3JXHpceR-Q9cyBYzaXm9nIWMsuwO5DQ/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn-open-form">
+                        <i class="fa-solid fa-file-signature"></i>
+                        <span class="hi-text">फॉर्म खोलें</span>
+                        <span class="en-text">Open Form</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card" data-title-hi="रोज़ के खर्चे" data-title-en="Daily Expenses">
+                <div class="card-top">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                    </div>
+                    <div class="card-title-area">
+                        <span class="card-tag">Form 03</span>
+                        <div class="card-title-hi hi-text">रोज़ के खर्चे</div>
+                        <div class="card-title-en en-text">Daily Expenses</div>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSegsY2SxYdXA4EwNZ29flfkX7FMU8CS8_7ZMv533St8VoAOBg/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn-open-form">
+                        <i class="fa-solid fa-file-signature"></i>
+                        <span class="hi-text">फॉर्म खोलें</span>
+                        <span class="en-text">Open Form</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card" data-title-hi="कोंटिकी मटेरियल की जानकारी" data-title-en="Kontiki Material Information">
+                <div class="card-top">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                    </div>
+                    <div class="card-title-area">
+                        <span class="card-tag">Form 04</span>
+                        <div class="card-title-hi hi-text">कोंटिकी मटेरियल की जानकारी</div>
+                        <div class="card-title-en en-text">Kontiki Material Information</div>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSe-y4cW8ueRs4BlKQ0C5o6DiGbw2CgO93kHY6avBckpV8-uhw/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn-open-form">
+                        <i class="fa-solid fa-file-signature"></i>
+                        <span class="hi-text">फॉर्म खोलें</span>
+                        <span class="en-text">Open Form</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card" data-title-hi="लेबर का हिसाब" data-title-en="Labour Account / Attendance">
+                <div class="card-top">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                    <div class="card-title-area">
+                        <span class="card-tag">Form 05</span>
+                        <div class="card-title-hi hi-text">लेबर का हिसाब</div>
+                        <div class="card-title-en en-text">Labour Account / Attendance</div>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdEUPvg3OeSwEHd5rxu4wvFskXDiaEiHUrwWdB1TR1bAivD1g/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn-open-form">
+                        <i class="fa-solid fa-file-signature"></i>
+                        <span class="hi-text">फॉर्म खोलें</span>
+                        <span class="en-text">Open Form</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="card" data-title-hi="कम्पोस्ट मटेरियल की जानकारी" data-title-en="Compost Material Information">
+                <div class="card-top">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-recycle"></i>
+                    </div>
+                    <div class="card-title-area">
+                        <span class="card-tag">Form 06</span>
+                        <div class="card-title-hi hi-text">कम्पोस्ट मटेरियल की जानकारी</div>
+                        <div class="card-title-en en-text">Compost Material Information</div>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSd1FnEVqBDSyW6WEBROnYP-AioyDj0-DUJDTraMUoFGBPCY3Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn-open-form">
+                        <i class="fa-solid fa-file-signature"></i>
+                        <span class="hi-text">फॉर्म खोलें</span>
+                        <span class="en-text">Open Form</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- No results message -->
+            <div id="noResults" class="no-results">
+                <i class="fa-regular fa-face-frown"></i>
+                <p class="hi-text">कोई परिणाम नहीं मिला! कृपया दूसरा नाम खोजें।</p>
+                <p class="en-text">No matching forms found! Try searching for something else.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Language Toggle Function
+        function setLanguage(lang) {
+            document.body.setAttribute('data-lang', lang);
+            
+            // Toggle active button style
+            const buttons = document.querySelectorAll('.lang-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            if (lang === 'both') {
+                buttons[0].classList.add('active');
+                document.querySelectorAll('.hi-text').forEach(el => el.style.display = 'block');
+                document.querySelectorAll('.en-text').forEach(el => el.style.display = 'block');
+                document.getElementById('searchInput').placeholder = "खोजें / Search forms...";
+            } else if (lang === 'hi') {
+                buttons[1].classList.add('active');
+                document.querySelectorAll('.hi-text').forEach(el => el.style.display = 'block');
+                document.querySelectorAll('.en-text').forEach(el => el.style.display = 'none');
+                document.getElementById('searchInput').placeholder = "फॉर्म खोजें...";
+            } else if (lang === 'en') {
+                buttons[2].classList.add('active');
+                document.querySelectorAll('.hi-text').forEach(el => el.style.display = 'none');
+                document.querySelectorAll('.en-text').forEach(el => el.style.display = 'block');
+                document.getElementById('searchInput').placeholder = "Search forms...";
+            }
+        }
+
+        // Live Search Filter Function
+        function filterForms() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+            let hasResults = false;
+
+            cards.forEach(card => {
+                const titleHi = card.getAttribute('data-title-hi').toLowerCase();
+                const titleEn = card.getAttribute('data-title-en').toLowerCase();
+
+                if (titleHi.includes(input) || titleEn.includes(input)) {
+                    card.style.display = 'flex';
+                    hasResults = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            const noResults = document.getElementById('noResults');
+            if (hasResults) {
+                noResults.style.display = 'none';
+            } else {
+                noResults.style.display = 'block';
+            }
+        }
+
+        // Dark/Light Theme Toggle Function
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const icon = document.getElementById('themeIcon');
+            
+            if (currentTheme === 'light') {
+                html.setAttribute('data-theme', 'dark');
+                icon.className = 'fa-solid fa-sun';
+            } else {
+                html.setAttribute('data-theme', 'light');
+                icon.className = 'fa-solid fa-moon';
+            }
+        }
+    </script>
+</body>
+</html>

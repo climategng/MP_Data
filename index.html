@@ -462,6 +462,108 @@
             .card { min-height: 165px; padding: 17px; }
         }
 
+    
+        /* Bold typography throughout the dashboard */
+        body, body * { font-weight: 700; }
+        .brand h1, .card-title-hi, .card-title-en { font-weight: 800; }
+        .brand p, .search-box input, .lang-btn, .card-tag,
+        .btn-open-form, .no-results { font-weight: 700; }
+\n    
+        /* Full-card clickable action: the entire colorful box opens its form */
+        .card { cursor: pointer; isolation: isolate; }
+        .card-actions {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            display: block;
+        }
+        .card-actions .btn-open-form {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            border: 0;
+            border-radius: inherit;
+            padding: 0;
+            margin: 0;
+            background: transparent;
+            box-shadow: none;
+            font-size: 0;
+            color: transparent;
+        }
+        .card-actions .btn-open-form:hover { background: transparent; }
+        .card:focus-within {
+            outline: 3px solid rgba(79, 70, 229, .45);
+            outline-offset: 3px;
+        }
+        .card:nth-of-type(1) { background: linear-gradient(145deg, var(--bg-card), rgba(16,185,129,.10)); }
+        .card:nth-of-type(2) { background: linear-gradient(145deg, var(--bg-card), rgba(245,158,11,.11)); }
+        .card:nth-of-type(3) { background: linear-gradient(145deg, var(--bg-card), rgba(6,182,212,.11)); }
+        .card:nth-of-type(4) { background: linear-gradient(145deg, var(--bg-card), rgba(139,92,246,.11)); }
+        .card:nth-of-type(5) { background: linear-gradient(145deg, var(--bg-card), rgba(236,72,153,.10)); }
+        .card:nth-of-type(6) { background: linear-gradient(145deg, var(--bg-card), rgba(59,130,246,.11)); }
+        .card::before { background: linear-gradient(90deg, #4f46e5, #06b6d4, #10b981); }
+
+    
+        /* Compact cards: fit content instead of leaving empty vertical space */
+        .cards-grid {
+            gap: 10px !important;
+            align-items: start;
+        }
+        .card {
+            min-height: 0 !important;
+            height: auto !important;
+            padding: 12px 14px !important;
+            gap: 0 !important;
+            justify-content: flex-start !important;
+            border-radius: 16px;
+        }
+        .card-top {
+            align-items: center !important;
+            justify-content: flex-start !important;
+            gap: 12px !important;
+        }
+        .card-icon-wrapper {
+            width: 44px !important;
+            height: 44px !important;
+            min-width: 44px;
+            border-radius: 13px !important;
+            font-size: 18px !important;
+        }
+        .card-tag {
+            margin-bottom: 3px !important;
+            padding: 2px 8px !important;
+            font-size: 10px !important;
+        }
+        .card-title-hi {
+            font-size: 15px !important;
+            line-height: 1.25 !important;
+        }
+        .card-title-en {
+            font-size: 12px !important;
+            line-height: 1.25 !important;
+            margin-top: 2px !important;
+        }
+        .card-actions {
+            gap: 0 !important;
+        }
+        @media (max-width: 639px) {
+            main { margin-top: 14px !important; }
+            .cards-grid { gap: 9px !important; }
+            .card {
+                min-height: 0 !important;
+                padding: 11px 12px !important;
+            }
+            .card-icon-wrapper {
+                width: 40px !important;
+                height: 40px !important;
+                min-width: 40px;
+            }
+            .card-title-hi { font-size: 14px !important; }
+            .card-title-en { font-size: 11px !important; }
+        }
+
     </style>
 </head>
 <body data-lang="both">
@@ -473,8 +575,6 @@
                 <div>
                     <h1 class="hi-text">कार्य और फॉर्म डैशबोर्ड</h1>
                     <h1 class="en-text">Work & Forms Dashboard</h1>
-                    <p class="hi-text">सभी गूगल फॉर्म्स एक ही जगह पर</p>
-                    <p class="en-text">All Google Forms in One Place</p>
                 </div>
             </div>
 
@@ -507,27 +607,6 @@
         <!-- Cards Grid -->
         <div class="cards-grid" id="formsGrid">
 
-            <!-- Card 1 -->
-            <div class="card" data-title-hi="मटेरियल के विजिट की जानकारी" data-title-en="Material Visit Information">
-                <div class="card-top">
-                    <div class="card-icon-wrapper">
-                        <i class="fa-solid fa-truck-ramp-box"></i>
-                    </div>
-                    <div class="card-title-area">
-                        <span class="card-tag">Form 01</span>
-                        <div class="card-title-hi hi-text">मटेरियल के विजिट की जानकारी</div>
-                        <div class="card-title-en en-text">Material Visit Information</div>
-                    </div>
-                </div>
-                <div class="card-actions">
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSekH9Qi70Jh9N1aGIkKppVRgyTndk4zgRosBeB401vP99OXNA/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn-open-form">
-                        <i class="fa-solid fa-file-signature"></i>
-                        <span class="hi-text">फॉर्म खोलें</span>
-                        <span class="en-text">Open Form</span>
-                    </a>
-                </div>
-            </div>
-
             <!-- Card 2 -->
             <div class="card" data-title-hi="बायोचार सामग्री का विवरण" data-title-en="Biochar Material Details">
                 <div class="card-top">
@@ -535,7 +614,7 @@
                         <i class="fa-solid fa-seedling"></i>
                     </div>
                     <div class="card-title-area">
-                        <span class="card-tag">Form 02</span>
+                        <span class="card-tag">Form 01</span>
                         <div class="card-title-hi hi-text">बायोचार सामग्री का विवरण</div>
                         <div class="card-title-en en-text">Biochar Material Details</div>
                     </div>
@@ -556,7 +635,7 @@
                         <i class="fa-solid fa-indian-rupee-sign"></i>
                     </div>
                     <div class="card-title-area">
-                        <span class="card-tag">Form 03</span>
+                        <span class="card-tag">Form 02</span>
                         <div class="card-title-hi hi-text">रोज़ के खर्चे</div>
                         <div class="card-title-en en-text">Daily Expenses</div>
                     </div>
@@ -577,7 +656,7 @@
                         <i class="fa-solid fa-fire-flame-curved"></i>
                     </div>
                     <div class="card-title-area">
-                        <span class="card-tag">Form 04</span>
+                        <span class="card-tag">Form 03</span>
                         <div class="card-title-hi hi-text">कोंटिकी मटेरियल की जानकारी</div>
                         <div class="card-title-en en-text">Kontiki Material Information</div>
                     </div>
@@ -598,7 +677,7 @@
                         <i class="fa-solid fa-users-gear"></i>
                     </div>
                     <div class="card-title-area">
-                        <span class="card-tag">Form 05</span>
+                        <span class="card-tag">Form 04</span>
                         <div class="card-title-hi hi-text">लेबर का हिसाब</div>
                         <div class="card-title-en en-text">Labour Account / Attendance</div>
                     </div>
@@ -619,7 +698,7 @@
                         <i class="fa-solid fa-recycle"></i>
                     </div>
                     <div class="card-title-area">
-                        <span class="card-tag">Form 06</span>
+                        <span class="card-tag">Form 05</span>
                         <div class="card-title-hi hi-text">कम्पोस्ट मटेरियल की जानकारी</div>
                         <div class="card-title-en en-text">Compost Material Information</div>
                     </div>
@@ -634,6 +713,28 @@
             </div>
 
             <!-- No results message -->
+            
+            <!-- Card 7 -->
+            <div class="card" data-title-hi="MP में मटेरियल आया" data-title-en="Material Received in MP">
+                <div class="card-top">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+                    </div>
+                    <div class="card-title-area">
+                        <span class="card-tag">Form 06</span>
+                        <div class="card-title-hi hi-text">MP में मटेरियल आया</div>
+                        <div class="card-title-en en-text">Material Received in MP</div>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfGuTXS7FeKJs73i9vbGCVUt70YhaYwDFmTmi9IUCKCP5iYww/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn-open-form">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        <span class="hi-text">फॉर्म खोलें</span>
+                        <span class="en-text">Open Form</span>
+                    </a>
+                </div>
+            </div>
+
             <div id="noResults" class="no-results">
                 <i class="fa-regular fa-face-frown"></i>
                 <p class="hi-text">कोई परिणाम नहीं मिला! कृपया दूसरा नाम खोजें।</p>
